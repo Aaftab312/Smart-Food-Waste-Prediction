@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Food Waste Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+       <h1>🍽 Smart Food Waste Prediction</h1>
+       <p class="subtitle">System to Reduce Food Waste</p>
+
+        
+        <form action="{{ url_for('predict') }}" method="POST">
+            <label for="day">Day of Week:</label>
+            <select id="day" name="day" required>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+            </select>
+            
+            <label for="festival">Festival:</label>
+            <select id="festival" name="festival" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+            
+            <label for="weather">Weather:</label>
+            <select id="weather" name="weather" required>
+                <option value="Sunny">Sunny</option>
+                <option value="Cloudy">Cloudy</option>
+                <option value="Rainy">Rainy</option>
+                <option value="Stormy">Stormy</option>
+            </select>
+            
+            <label for="customers">Expected Customers:</label>
+            <input type="number" id="customers" name="customers" min="1" required>
+            
+            <label for="prev_day">Previous Day Consumption:</label>
+            <input type="number" id="prev_day" name="prev_day" min="0" required>
+            
+            <label for="prev_week">Previous Week Same Day Consumption:</label>
+            <input type="number" id="prev_week" name="prev_week" min="0" required>
+            
+            <button type="submit">Predict Meals</button>
+        </form>
+        
+        {% if error %}
+        <div class="error" style="background: #ffebee; color: #c62828; padding: 15px; border-radius: 8px; margin-top: 20px;">
+            <strong>⚠️ {{ error }}</strong>
+        </div>
+        {% endif %}
+        
+        {% if prediction_text %}
+        <div class="result">
+            <h2>Prediction Result</h2>
+            <div class="card">
+                <p>Recommended Meals</p>
+                <h3 class="result-green">Recommended Meals to Prepare :{{ prediction_text }}</h3>
+            </div>
+            <div class="card">
+                <p>Waste Reduction</p>
+                <h3 class="result-green">Estimated Food Waste Reduction :{{ waste_text }}</h3>
+            </div>
+        </div>
+        {% endif %}
+        
+        <script>
+            // Auto-scroll to results after predict
+            window.addEventListener('load', function() {
+                if (document.querySelector('.result') || document.querySelector('.error')) {
+                    document.querySelector('.result, .error').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        </script>
+        
+        <footer>
+            <p>Smart Food Waste Prediction System <br>Reduce food waste through smart predictions</p>
+        </footer>
+    </div>
+</body>
+</html>
